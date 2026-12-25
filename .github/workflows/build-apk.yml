@@ -1,0 +1,54 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Build Debug APK
+        working-directory: android
+        run: gradle assembleDebug --stacktrace --no-daemon
+
+      - name: Rename APK for easy phone download
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Puls3.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Puls3-apk
+          path: Puls3.apk
+          retention-days: 30
+
+      - name: Publish latest APK release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Puls3 (Latest APK)
+          body: "Automated debug APK build for Samsung Galaxy S25 (sideload directly on your phone)."
+          files: Puls3.apk
+          make_latest: true

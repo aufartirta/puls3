@@ -1,0 +1,64 @@
+name: Update Feed
+
+on:
+  schedule:
+    # 06:00, 13:00, 20:00 WIB (UTC+7)
+    - cron: '0 23 * * *'
+    - cron: '0 6 * * *'
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Max new articles to summarize'
+        required: false
+        default: '25'
+
+permissions:
+  contents: write
+
+jobs:
+  update-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Restore previous gh-pages output (for 30-day archive)
+        run: |
+          mkdir -p out
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages
+            git show origin/gh-pages:feed.json > out/feed.json 2>/dev/null || true
+            git show origin/gh-pages:embeddings.json > out/embeddings.json 2>/dev/null || true
+          fi
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Fetch, deduplicate, summarize & embed
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
+          GEMINI_EMBED_MODEL: gemini-embedding-001
+        run: |
+          LIMIT="${{ github.event.inputs.limit || '25' }}"
+          python3 pipeline/fetch_and_summarize.py \
+            --sources pipeline/sources.json \
+            --output-dir out \
+            --limit "$LIMIT"
+
+      - name: Publish feed.json to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./out
+          publish_branch: gh-pages
+          force_orphan: true
+          commit_message: "chore: update Puls3 feed"

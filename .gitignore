@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+out/
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.iml
+.idea/
+*.jks
+*.keystore
+*.apk
+.DS_Store

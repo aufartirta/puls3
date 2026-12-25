@@ -1,0 +1,130 @@
+{
+  "sources": [
+    {
+      "name": "TechCrunch AI",
+      "category": "portal",
+      "type": "rss",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "enabled": true
+    },
+    {
+      "name": "The Verge AI",
+      "category": "portal",
+      "type": "rss",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "enabled": true
+    },
+    {
+      "name": "Ars Technica",
+      "category": "portal",
+      "type": "rss",
+      "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+      "enabled": true
+    },
+    {
+      "name": "VentureBeat AI",
+      "category": "portal",
+      "type": "rss",
+      "url": "https://venturebeat.com/category/ai/feed/",
+      "enabled": true
+    },
+    {
+      "name": "OpenAI News",
+      "category": "lab",
+      "type": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "enabled": true
+    },
+    {
+      "name": "Google DeepMind",
+      "category": "lab",
+      "type": "rss",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "enabled": true
+    },
+    {
+      "name": "Google AI Blog",
+      "category": "lab",
+      "type": "rss",
+      "url": "https://blog.google/technology/ai/rss/",
+      "enabled": true
+    },
+    {
+      "name": "Anthropic News",
+      "category": "lab",
+      "type": "rss",
+      "url": "https://www.anthropic.com/news/rss.xml",
+      "enabled": true
+    },
+    {
+      "name": "Meta AI Blog",
+      "category": "lab",
+      "type": "html_meta_ai",
+      "url": "https://ai.meta.com/blog/",
+      "enabled": true
+    },
+    {
+      "name": "Hacker News",
+      "category": "community",
+      "type": "hn_algolia",
+      "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=20",
+      "enabled": true
+    },
+    {
+      "name": "r/LocalLLaMA",
+      "category": "community",
+      "type": "rss",
+      "url": "https://www.reddit.com/r/LocalLLaMA/hot/.rss",
+      "enabled": true
+    },
+    {
+      "name": "r/MachineLearning",
+      "category": "community",
+      "type": "rss",
+      "url": "https://www.reddit.com/r/MachineLearning/hot/.rss",
+      "enabled": true
+    },
+    {
+      "name": "r/singularity",
+      "category": "community",
+      "type": "rss",
+      "url": "https://www.reddit.com/r/singularity/hot/.rss",
+      "enabled": true
+    },
+    {
+      "name": "arXiv cs.AI",
+      "category": "research",
+      "type": "rss",
+      "url": "https://rss.arxiv.org/rss/cs.AI",
+      "enabled": true
+    },
+    {
+      "name": "arXiv cs.LG",
+      "category": "research",
+      "type": "rss",
+      "url": "https://rss.arxiv.org/rss/cs.LG",
+      "enabled": true
+    },
+    {
+      "name": "Hugging Face Daily Papers",
+      "category": "research",
+      "type": "hf_papers",
+      "url": "https://huggingface.co/api/daily_papers",
+      "enabled": true
+    },
+    {
+      "name": "GitHub Trending",
+      "category": "research",
+      "type": "github_trending",
+      "url": "https://github.com/trending?since=daily",
+      "enabled": true
+    },
+    {
+      "name": "Simon Willison Weblog",
+      "category": "research",
+      "type": "rss",
+      "url": "https://simonwillison.net/atom/everything/",
+      "enabled": true
+    }
+  ]
+}
