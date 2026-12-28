@@ -24,7 +24,7 @@ data class Puls3Settings(
     val dynamicColor: Boolean = true
 ) {
     companion object {
-        const val DEFAULT_FEED_URL = "https://YOUR_GITHUB_USERNAME.github.io/puls3/feed.json"
+        const val DEFAULT_FEED_URL = "https://aufartirta.github.io/puls3/feed.json"
     }
 }
 

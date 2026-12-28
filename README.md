@@ -23,7 +23,7 @@ Built as a personal Android app (Kotlin, Jetpack Compose, Material 3 Dynamic Col
 3. In GitHub **Settings → Pages**, set Source to **Deploy from a branch** → `gh-pages` / `(root)`.
 4. Run the **Update Feed** workflow manually once (or wait for `06:00 / 13:00 / 20:00 WIB`).
 5. Run the **Build APK** workflow (or push to `main`), then download `Puls3.apk` from **Actions → Artifacts** (or **Releases**) directly on your Galaxy S25 and install it.
-6. Inside **Puls3 → Settings**, verify the **Cloud Feed URL** matches `https://<your-github-username>.github.io/puls3/feed.json`.
+6. Inside **Puls3 → Settings**, verify the **Cloud Feed URL** matches `https://aufartirta.github.io/puls3/feed.json`.
    *(Optional)* Add your own Gemini API key in Settings to unlock live Semantic AI Search queries and Hybrid Custom RSS summaries.
 
 ## Local Pipeline Dry Run
