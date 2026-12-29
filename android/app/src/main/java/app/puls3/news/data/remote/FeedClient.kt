@@ -195,7 +195,7 @@ class FeedClient {
     }
 
     suspend fun summarizeCustomItem(item: RawRssItem, apiKey: String): GeminiSummaryResult = withContext(Dispatchers.IO) {
-        val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey"
+        val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=$apiKey"
         val prompt = """
             Summarize this tech/AI article into valid JSON only:
             {"summary_bullets":["...","...","..."],"tags":["LLM"],"importance_score":5}

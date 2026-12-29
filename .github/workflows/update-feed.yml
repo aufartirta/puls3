@@ -45,7 +45,7 @@ jobs:
       - name: Fetch, deduplicate, summarize & embed
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-2.5-flash
+          GEMINI_MODEL: gemini-3.5-flash-lite
           GEMINI_EMBED_MODEL: gemini-embedding-001
         run: |
           LIMIT="${{ github.event.inputs.limit || '25' }}"

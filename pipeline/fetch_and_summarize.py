@@ -519,7 +519,7 @@ def main() -> int:
     print(f"[dedup] {len(candidates)} fetched -> {len(new_candidates)} unique new ({pre_merged} merged), processing {len(batch)}")
 
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    text_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    text_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
     embed_model = os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001").strip()
 
     new_enriched: list[dict[str, Any]] = []
